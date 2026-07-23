@@ -94,7 +94,7 @@ eval_set = json.load(open("data/eval_qa.json"))
 ## Handoff Notes
 
 **From:** Ayyan (Data Engineer)
-**To:** Tooba & Hania (Model Engineer)
+**To:** Hania (Model Engineer)
 
 ### What You Get
 - 18 arXiv papers chunked into 2744 vectors
@@ -113,3 +113,46 @@ eval_set = json.load(open("data/eval_qa.json"))
 - Data contract: `docs/data_contract.md`
 - Pipeline script: `scripts/chunk_and_embed.py`
 - Ask Ayyan if anything unclear
+
+# Week 1 — RAG Document Assistant (Model Engineering & Evaluation)
+
+> Optimizing RAG chain, reducing hallucinations, and improving citation precision.  
+> **Role:** Model Engineer (Hania Mugheez)
+
+---
+
+## Project Overview
+
+Took over the RAG pipeline handoff from Data Engineer (Ayyan), which included a pre-built FAISS vector store (2,744 vectors) and a 10-pair evaluation dataset (`eval_qa.json`). As Model Engineer, the goal is to implement the end-to-end RAG chain, evaluate generation quality, and refine response grounding to minimize hallucinations.
+
+---
+
+## Technical Stack & Dependencies
+
+### Environment Setup
+
+Configured the local virtual environment (`.venv`) and installed all required dependencies:
+
+```bash
+# Activate Virtual Environment (PowerShell)
+.venv\Scripts\Activate.ps1
+
+# Install Project Dependencies
+pip install -r requirements.txt
+
+[ FAISS Vector Store ]
+            │
+            ▼  (Top-k Retrieval: k=5)
+   [ Context Documents ]
+            │
+            ▼
+   [ Prompt Constraint ] ──► (Strict Grounding & Citation Rules)
+            │
+            ▼
+  [ rag_chain.py Pipeline ]
+            │
+            ▼
+ [ scripts/evaluate_rag.py ]
+            │
+            ▼
+ [ data/rag_eval_report.json ]
